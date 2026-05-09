@@ -1,12 +1,13 @@
-from pydantic import BaseModel
-from typing import Optional, List
 from datetime import datetime
+from typing import Optional
 from uuid import UUID
 
+from pydantic import BaseModel, Field
 
-# ----------------------------
+
+# ----------------------------------------
 # Conversation Schemas
-# ----------------------------
+# ----------------------------------------
 
 class ConversationCreate(BaseModel):
     title: Optional[str] = None
@@ -24,9 +25,9 @@ class ConversationOut(BaseModel):
         }
 
 
-# ----------------------------
+# ----------------------------------------
 # Message Schemas
-# ----------------------------
+# ----------------------------------------
 
 class MessageCreate(BaseModel):
     conversation_id: UUID
@@ -46,13 +47,18 @@ class MessageOut(BaseModel):
         }
 
 
-# ----------------------------
+# ----------------------------------------
 # Chat Schemas
-# ----------------------------
+# ----------------------------------------
 
 class ChatRequest(BaseModel):
     conversation_id: Optional[UUID] = None
-    query: str
+    query: str = Field(
+        ...,
+        min_length=1,
+        max_length=4000,
+        description="User query",
+    )
 
 
 class ChatResponse(BaseModel):

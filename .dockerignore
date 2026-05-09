@@ -1,6 +1,66 @@
-.venv
-__pycache__
+# Git and editor files
 .git
-.env
+.git/
+.gitignore
 .vscode
+.idea
+
+# Python caches and local environments
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+ENV/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and runtime output
 *.log
+logs/
+tmp/
+temp/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Large/generated local data
+data/
+cache/
+.cache/
+models/
+assets/
+hf_cache/
+notebooks/
+
+# ML model/checkpoint artifacts
+*.bin
+*.pt
+*.pth
+*.onnx
+*.safetensors
+
+# Archives and build artifacts
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+dist/
+build/
+*.egg-info/
+
+# Docker/local compose artifacts
+docker-compose.override.yml
